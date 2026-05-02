@@ -1,0 +1,136 @@
+PLUGIN_DIR="$CONFIG_DIR/plugins"
+
+# --- Catppuccin Mocha palette ---
+BASE=0xff1e1e2e
+MANTLE=0xff181825
+CRUST=0xff11111b
+SURFACE0=0xff313244
+TEXT=0xffcdd6f4
+SUBTEXT=0xffa6adc8
+OVERLAY=0xff6c7086
+LAVENDER=0xffb4befe
+MAUVE=0xffcba6f7
+RED=0xfff38ba8
+PEACH=0xfffab387
+YELLOW=0xfff9e2af
+GREEN=0xffa6e3a1
+BLUE=0xff89b4fa
+
+ITEM_BG=0xcc181825
+BORDER_COLOR=0x40585b70
+
+# --- Bar (flush to top, items still rendered as floating capsules) ---
+sketchybar --bar position=top \
+               height=36 \
+               margin=0 \
+               y_offset=0 \
+               corner_radius=0 \
+               blur_radius=30 \
+               color=0x00000000 \
+               padding_left=8 \
+               padding_right=8 \
+               display=main \
+               topmost=off \
+               shadow=off \
+               sticky=on
+
+# --- Item defaults (capsule) ---
+sketchybar --default \
+           padding_left=4 \
+           padding_right=4 \
+           icon.font="SF Pro:Bold:14.0" \
+           label.font="SF Pro:Semibold:13.0" \
+           icon.color=$TEXT \
+           label.color=$TEXT \
+           icon.padding_left=10 \
+           icon.padding_right=6 \
+           label.padding_left=4 \
+           label.padding_right=10 \
+           background.color=$ITEM_BG \
+           background.corner_radius=10 \
+           background.height=28 \
+           background.border_width=1 \
+           background.border_color=$BORDER_COLOR \
+           blur_radius=20
+
+# --- Right side ---
+
+sketchybar --add item date right \
+           --set date icon=􀉉 \
+                      icon.color=$MAUVE \
+                      label.color=$TEXT \
+                      update_freq=1 \
+                      script="$PLUGIN_DIR/date.sh"
+
+sketchybar --add item volume right \
+           --set volume icon.color=$BLUE \
+                        label.color=$TEXT \
+                        script="$PLUGIN_DIR/volume.sh" \
+           --subscribe volume volume_change
+
+sketchybar --add item battery right \
+           --set battery icon.color=$YELLOW \
+                         label.color=$TEXT \
+                         update_freq=10 \
+                         script="$PLUGIN_DIR/battery.sh" \
+           --subscribe battery system_woke power_source_change
+
+# Front app — own capsule (right side to avoid M4 Air notch)
+sketchybar --add item front_app right \
+           --set front_app icon.font="sketchybar-app-font:Regular:16.0" \
+                           icon.color=$RED \
+                           label.color=$TEXT \
+                           script="$PLUGIN_DIR/front_app.sh" \
+           --subscribe front_app front_app_switched
+
+# --- Left side ---
+
+# Spaces — grouped into one shared capsule via bracket.
+# Individual spaces have no own background; the active one gets an inline pill (handled in space.sh).
+SPACE_SIDS=(1 2 3 4 5 6 7 8 9 10)
+for sid in "${SPACE_SIDS[@]}"; do
+  sketchybar --add space space.$sid left \
+             --set space.$sid \
+                     space=$sid \
+                     icon=$sid \
+                     icon.padding_left=8 \
+                     icon.padding_right=4 \
+                     label.font="sketchybar-app-font:Regular:14.0" \
+                     label.padding_left=1 \
+                     label.padding_right=15 \
+                     label.width=0 \
+                     label.color=$LAVENDER \
+                     icon.color=$SUBTEXT \
+                     background.drawing=on \
+                     background.color=0x00000000 \
+                     background.height=22 \
+                     background.corner_radius=10 \
+                     background.border_width=0 \
+                     click_script="yabai -m space --focus $sid" \
+                     script="$PLUGIN_DIR/space.sh"
+done
+
+sketchybar --add bracket spaces '/space\..*/' \
+           --set spaces background.color=$ITEM_BG \
+                        background.corner_radius=10 \
+                        background.height=28 \
+                        background.border_width=1 \
+                        background.border_color=$BORDER_COLOR
+
+sketchybar --add item space_watcher center \
+           --set space_watcher background.drawing=off \
+                                 script="$PLUGIN_DIR/space_windows.sh" \
+           --subscribe space_watcher space_windows_change
+
+# Media (browser / Spotify / Apple Music) — polled via media-control, hidden when nothing playing
+sketchybar --add item media left \
+           --set media drawing=off \
+                       icon=􀊕 \
+                       icon.color=$GREEN \
+                       label.color=$TEXT \
+                       label.max_chars=40 \
+                       update_freq=1 \
+                       script="$PLUGIN_DIR/media.sh" \
+                       click_script="media-control toggle-play-pause"
+
+sketchybar --update

@@ -1,0 +1,80 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Editor / IDE
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+
+# GitHub CLI — contains OAuth tokens
+gh/hosts.yml
+gh/state.yml
+
+# Sketchybar — OpenWeather API key
+sketchybar/sketchybar_env
+
+# Claude Code — local-only settings & state
+.claude/settings.local.json
+.claude/projects/
+.claude/shell-snapshots/
+.claude/todos/
+.claude/statsig/
+
+# Raycast — local extension state / AI history
+raycast/ai/
+raycast/extensions/*/cache/
+raycast/extensions/*/data/
+
+# Neovim — generated state
+nvim/lazy-lock.json.bak
+nvim/.netrwhist
+nvim/plugin/packer_compiled.lua
+nvim/lua/**/lazy-lock.json.bak
+nvim/.stfolder/
+
+# Fish — generated / per-machine
+fish/fish_variables
+fish/fishd.*
+fish/generated_completions/
+
+# btop — runtime cache
+btop/btop.log
+
+# Emacs
+emacs-plus/.cache/
+emacs-plus/auto-save-list/
+emacs-plus/elpa/
+emacs-plus/eln-cache/
+emacs-plus/transient/
+emacs-plus/recentf
+emacs-plus/places
+emacs-plus/history
+emacs-plus/projectile.cache
+
+# Zed — local DB / logs / conversations
+zed/db/
+zed/conversations/
+zed/logs/
+zed/prompts/
+zed/languages/
+zed
+# Generic secrets — anything ending in these patterns
+*.env
+*.env.local
+*_env
+secrets.*
+*.key
+*.pem
+*.token
+
+# Logs / caches
+*.log
+*.cache
+.cache/

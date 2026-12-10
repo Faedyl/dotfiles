@@ -10,8 +10,10 @@ Here’s an overview of my current setup:
 - **Hotkeys**: [skhd](https://github.com/koekeishiya/skhd)
 - **Status Bar**: [Sketchybar](https://github.com/FelixKratz/SketchyBar)
 - **Terminal**: [ghostty](https://github.com/mitchellh/ghostty)
+- **Editor**: [Neovim](https://neovim.io/)
 - **Shell**: [zsh](https://www.zsh.org/)
 - **Resource Monitor**: [btop](https://github.com/aristocratos/btop)
+- **Packages**: [Brewfile](./Brewfile)
 
 I’ve been using Arch Linux for a long time, but now transitioning to a macOS environment. Its feel limited in my current setup, so I’m aiming to increase my productivity on this machine with setup from [Glocean](https://github.com/gloceansh/) and making some changes to it.
 
@@ -21,10 +23,20 @@ I’ve been using Arch Linux for a long time, but now transitioning to a macOS e
 
 ### Color Scheme
 
-The main color scheme of my setup is [Catppuccin Frappé](https://catppuccin.com/palette/), a soft, warm dark palette that is easy on the eyes. 
+The main color scheme of my setup is [Catppuccin Frappé](https://catppuccin.com/palette/), a soft, warm dark palette that is easy on the eyes.
 
+### Quick Setup
+
+```bash
+git clone git@github.com:Faedyl/dotfiles.git ~/.config
+brew bundle --file=~/.config/Brewfile
+ln -sf ~/.config/zsh/.zshrc ~/.zshrc
+ln -sf ~/.config/zsh/.zshenv ~/.zshenv
 ```
 
+### Karabiner
+
+```json
 {
     "description": "Caps lock key -> hyper key without shift (⌘⌥⌃), Escape when tapped",
     "manipulators": [
